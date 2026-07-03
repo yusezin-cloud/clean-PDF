@@ -1,0 +1,232 @@
+:root {
+  --bg: #ffffff;
+  --fg: #16181d;
+  --muted: #5b6270;
+  --border: #e2e5ea;
+  --accent: #2f6feb;
+  --accent-fg: #ffffff;
+  --surface: #f6f7f9;
+  --danger: #d1453b;
+  --success: #1a7f4e;
+  --radius: 12px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --fg: #eceef1;
+    --muted: #9aa2af;
+    --border: #262a33;
+    --accent: #6f9bff;
+    --accent-fg: #0f1115;
+    --surface: #171a20;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1115;
+  --fg: #eceef1;
+  --muted: #9aa2af;
+  --border: #262a33;
+  --accent: #6f9bff;
+  --accent-fg: #0f1115;
+  --surface: #171a20;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #16181d;
+  --muted: #5b6270;
+  --border: #e2e5ea;
+  --accent: #2f6feb;
+  --accent-fg: #ffffff;
+  --surface: #f6f7f9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+.brand-mark { color: var(--accent); }
+.header-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.header-link:hover { color: var(--fg); }
+
+.hero {
+  padding: 56px 24px 24px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+.lead {
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+.dropzone {
+  margin-top: 36px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  color: var(--muted);
+}
+.dropzone svg { color: var(--accent); }
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface);
+  outline: none;
+}
+.dropzone.dragover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.dz-title {
+  color: var(--fg);
+  font-weight: 600;
+  margin: 12px 0 4px;
+  font-size: 1.05rem;
+}
+.dz-sub { margin: 0; font-size: 0.9rem; }
+
+.file-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.file-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.file-icon {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+.file-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.file-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-status {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.file-status.error { color: var(--danger); }
+.file-status.done { color: var(--success); }
+
+.file-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.features {
+  margin-top: 64px;
+  padding-bottom: 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.feature h3 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+.feature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .features { grid-template-columns: 1fr; }
+  .hero { padding-top: 40px; }
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 40px;
+}
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.site-footer a { color: var(--muted); }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clean PDF — strip metadata &amp; hidden data, in your browser</title>
+  <meta name="description" content="Remove hidden metadata, author info, and embedded scripts from PDF files. 100% client-side — your files never leave your browser." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6feb'/%3E%3Cpath d='M12 9h9l3 3v10a1 1 0 0 1-1 1H12a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1Z' stroke='white' stroke-width='1.8' fill='none'/%3E%3Cpath d='M21 9v3h3' stroke='white' stroke-width='1.8' fill='none'/%3E%3Cpath d='M14.5 17l1.8 1.8L20 15' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="6" fill="currentColor" opacity="0.12"/>
+          <path d="M8 8h9l3 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+          <path d="M17 8v3h3" stroke="currentColor" stroke-width="1.6" fill="none"/>
+          <path d="M10.5 15.5l2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span>Clean PDF</span>
+      </div>
+      <a class="header-link" href="https://github.com/yusezin-cloud/clean-pdf" target="_blank" rel="noopener">Source</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Strip hidden data from your PDFs.<br />Nothing ever leaves your browser.</h1>
+      <p class="lead">
+        Clean PDF removes author names, software fingerprints, timestamps, and embedded
+        scripts from PDF files. All processing happens locally on your device — no upload,
+        no server, no tracking.
+      </p>
+    </section>
+
+    <section class="wrap">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop PDF files to clean">
+        <input id="file-input" type="file" accept="application/pdf" multiple hidden />
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 6v20m0-20 7 7m-7-7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 27v5a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="dz-title">Drop PDF files here</p>
+        <p class="dz-sub">or click to browse — files stay on this device</p>
+      </div>
+
+      <ul id="file-list" class="file-list" hidden></ul>
+    </section>
+
+    <section class="wrap features">
+      <div class="feature">
+        <h3>Metadata stripped</h3>
+        <p>Title, author, subject, keywords, producer, creator, and timestamps are cleared from the document info dictionary and XMP stream.</p>
+      </div>
+      <div class="feature">
+        <h3>Scripts removed</h3>
+        <p>Embedded JavaScript and auto-run actions are stripped so the file can't execute code when opened.</p>
+      </div>
+      <div class="feature">
+        <h3>Fully private</h3>
+        <p>Cleaning runs with WebAssembly/JS in your browser tab. Files are never transmitted anywhere.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Clean PDF runs entirely client-side using <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib</a>.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
